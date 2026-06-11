@@ -47,23 +47,23 @@ const mockPreviewData: PreviewRow[] = [
   {
     key: 1, projectId: "PRJ-2024-005", projectName: "Supply Chain Optimization", client: "LogiCorp Ltd",
     projectManager: "Vikram Nair", startDate: "2024-06-01", endDate: "2024-11-30",
-    plannedRevenue: "₹1,500,000", status: "Active", valid: true,
+    plannedRevenue: "$1,500,000", status: "Active", valid: true,
   },
   {
     key: 2, projectId: "PRJ-2024-006", projectName: "Digital Marketing Platform", client: "AdTech Solutions",
     projectManager: "Sneha Patel", startDate: "2024-07-01", endDate: "2024-10-31",
-    plannedRevenue: "₹800,000", status: "Active", valid: true,
+    plannedRevenue: "$800,000", status: "Active", valid: true,
   },
   {
     key: 3, projectId: "PRJ-2024-007", projectName: "HRMS Upgrade", client: "",
     projectManager: "Rohan Mehta", startDate: "2024-08-01", endDate: "2025-01-31",
-    plannedRevenue: "₹2,200,000", status: "Active", valid: false,
+    plannedRevenue: "$2,200,000", status: "Active", valid: false,
     errors: ["Client name is missing"],
   },
   {
     key: 4, projectId: "PRJ-2024-001", projectName: "Duplicate Project", client: "Test Corp",
     projectManager: "Test Manager", startDate: "2024-01-01", endDate: "2024-12-31",
-    plannedRevenue: "₹500,000", status: "Active", valid: false,
+    plannedRevenue: "$500,000", status: "Active", valid: false,
     errors: ["Project ID PRJ-2024-001 already exists"],
   },
 ];

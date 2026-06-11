@@ -164,7 +164,7 @@ export function ManualProjectCreation() {
                     <Input placeholder="e.g., SOW-2024-005" />
                   </Form.Item>
                 </Col>
-                <Col xs={24}>
+                <Col xs={24} md={12}>
                   <Form.Item
                     label="Project Name"
                     name="name"
@@ -175,23 +175,17 @@ export function ManualProjectCreation() {
                 </Col>
                 <Col xs={24} md={12}>
                   <Form.Item
-                    label="Client Name"
-                    name="client"
-                    rules={[{ required: true, message: "Client name is required" }]}
+                    label="Customer Name"
+                    name="customerName"
+                    rules={[{ required: true, message: "Customer name is required" }]}
                   >
-                    <Input placeholder="Client organization name" />
+                    <Input placeholder="Customer organization name" />
                   </Form.Item>
                 </Col>
-                <Col xs={24} md={12}>
-                  <Form.Item label="Project Status" name="status" initialValue="Active">
-                    <Select
-                      options={[
-                        { value: "Active", label: "Active" },
-                        { value: "On Hold", label: "On Hold" },
-                        { value: "Completed", label: "Completed" },
-                        { value: "At Risk", label: "At Risk" },
-                      ]}
-                    />
+              
+                <Col xs={24}>
+                  <Form.Item label="Project Description" name="description">
+                    <Input.TextArea rows={3} placeholder="Brief description of the project scope and objectives" />
                   </Form.Item>
                 </Col>
               </Row>
@@ -203,22 +197,14 @@ export function ManualProjectCreation() {
               <Row gutter={16}>
                 <Col xs={24} md={12}>
                   <Form.Item
-                    label="Project Manager"
-                    name="projectManager"
+                    label="Manager Name"
+                    name="managerName"
                     rules={[{ required: true, message: "Project manager is required" }]}
                   >
                     <Input placeholder="PM full name" />
                   </Form.Item>
                 </Col>
-                <Col xs={24} md={12}>
-                  <Form.Item
-                    label="Delivery Manager"
-                    name="deliveryManager"
-                    rules={[{ required: true, message: "Delivery manager is required" }]}
-                  >
-                    <Input placeholder="DM full name" />
-                  </Form.Item>
-                </Col>
+               
                 <Col xs={24} md={12}>
                   <Form.Item
                     label="Start Date"
@@ -252,102 +238,7 @@ export function ManualProjectCreation() {
 
               <Divider />
 
-              {/* Financial */}
-              <Title level={5} style={{ color: "#1677ff", marginTop: 0 }}>Financial Details</Title>
-              <Row gutter={16}>
-                <Col xs={24} md={12}>
-                  <Form.Item
-                    label="Planned Revenue (₹)"
-                    name="plannedRevenue"
-                    rules={[{ required: true, message: "Planned revenue is required" }]}
-                  >
-                    <InputNumber
-                      style={{ width: "100%" }}
-                      min={0}
-                      formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
-                      placeholder="0"
-                    />
-                  </Form.Item>
-                </Col>
-                <Col xs={24} md={12}>
-                  <Form.Item
-                    label="Actual Revenue (₹)"
-                    name="actualRevenue"
-                    initialValue={0}
-                  >
-                    <InputNumber
-                      style={{ width: "100%" }}
-                      min={0}
-                      formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
-                      placeholder="0"
-                    />
-                  </Form.Item>
-                </Col>
-                <Col xs={24} md={12}>
-                  <Form.Item
-                    label="Planned EBITDA (₹)"
-                    name="plannedEBITDA"
-                    rules={[{ required: true, message: "Planned EBITDA is required" }]}
-                  >
-                    <InputNumber
-                      style={{ width: "100%" }}
-                      min={0}
-                      formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
-                      placeholder="0"
-                    />
-                  </Form.Item>
-                </Col>
-                <Col xs={24} md={12}>
-                  <Form.Item label="Actual EBITDA (₹)" name="actualEBITDA" initialValue={0}>
-                    <InputNumber
-                      style={{ width: "100%" }}
-                      min={0}
-                      formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
-                      placeholder="0"
-                    />
-                  </Form.Item>
-                </Col>
-              </Row>
-
-              <Divider />
-
-              {/* Status */}
-              <Title level={5} style={{ color: "#1677ff", marginTop: 0 }}>RGY Status</Title>
-              <Row gutter={16}>
-                {(["contractStatus", "scheduleStatus", "scopeStatus"] as const).map((field, i) => (
-                  <Col key={field} xs={24} md={8}>
-                    <Form.Item
-                      label={["Contract Status", "Schedule Status", "Scope Status"][i]}
-                      name={field}
-                      initialValue="Green"
-                    >
-                      <Select
-                        options={[
-                          { value: "Green", label: "🟢 Green - On Track" },
-                          { value: "Yellow", label: "🟡 Yellow - Caution" },
-                          { value: "Red", label: "🔴 Red - At Risk" },
-                          { value: "NA", label: "⚪ N/A" },
-                        ]}
-                      />
-                    </Form.Item>
-                  </Col>
-                ))}
-              </Row>
-
-              <Divider />
-
-              {/* Description */}
-              <Title level={5} style={{ color: "#1677ff", marginTop: 0 }}>Additional Details</Title>
-              <Form.Item label="Project Description" name="description">
-                <Input.TextArea rows={3} placeholder="Brief description of the project scope and objectives" />
-              </Form.Item>
-              <Form.Item label="Technologies" name="technologies">
-                <Select
-                  mode="tags"
-                  placeholder="Add technologies (press Enter)"
-                  style={{ width: "100%" }}
-                />
-              </Form.Item>
+           
 
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 12, paddingTop: 8 }}>
                 <Button icon={<ReloadOutlined />} onClick={handleReset}>Reset</Button>

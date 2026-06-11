@@ -34,9 +34,9 @@ import type { ColumnsType } from "antd/es/table";
 const { Title, Text } = Typography;
 
 function formatCurrency(val: number) {
-  if (val >= 1000000) return `₹${(val / 1000000).toFixed(2)}M`;
-  if (val >= 1000) return `₹${(val / 1000).toFixed(0)}K`;
-  return `₹${val}`;
+  if (val >= 1000000) return `$${(val / 1000000).toFixed(2)}M`;
+  if (val >= 1000) return `$${(val / 1000).toFixed(0)}K`;
+  return `$${val}`;
 }
 
 interface InvoiceRow extends Invoice {
@@ -323,7 +323,7 @@ export function InvoiceTracking() {
               </Form.Item>
             </Col>
             <Col span={24}>
-              <Form.Item label="Amount (₹)" name="amount" rules={[{ required: true }]}>
+              <Form.Item label="Amount ($)" name="amount" rules={[{ required: true }]}>
                 <InputNumber style={{ width: "100%" }} min={0} formatter={(v) => `${v}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")} />
               </Form.Item>
             </Col>

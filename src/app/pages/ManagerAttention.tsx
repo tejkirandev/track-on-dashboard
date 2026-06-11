@@ -40,9 +40,9 @@ import type { ColumnsType } from "antd/es/table";
 const { Title, Text, Paragraph } = Typography;
 
 function formatCurrency(val: number) {
-  if (val >= 1000000) return `₹${(val / 1000000).toFixed(2)}M`;
-  if (val >= 1000) return `₹${(val / 1000).toFixed(0)}K`;
-  return `₹${val}`;
+  if (val >= 1000000) return `$${(val / 1000000).toFixed(2)}M`;
+  if (val >= 1000) return `$${(val / 1000).toFixed(0)}K`;
+  return `$${val}`;
 }
 
 export function ManagerAttention() {

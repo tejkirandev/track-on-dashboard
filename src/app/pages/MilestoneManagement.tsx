@@ -38,9 +38,9 @@ const { Title, Text } = Typography;
 const { Dragger } = Upload;
 
 function formatCurrency(val: number) {
-  if (val >= 1000000) return `₹${(val / 1000000).toFixed(2)}M`;
-  if (val >= 1000) return `₹${(val / 1000).toFixed(0)}K`;
-  return `₹${val}`;
+  if (val >= 1000000) return `$${(val / 1000000).toFixed(2)}M`;
+  if (val >= 1000) return `$${(val / 1000).toFixed(0)}K`;
+  return `$${val}`;
 }
 
 interface MilestoneRow extends Milestone {
@@ -305,7 +305,7 @@ export function MilestoneManagement() {
               </Form.Item>
             </Col>
             <Col span={12}>
-              <Form.Item label="Payment Amount (₹)" name="paymentAmount" rules={[{ required: true }]}>
+              <Form.Item label="Payment Amount ($)" name="paymentAmount" rules={[{ required: true }]}>
                 <InputNumber style={{ width: "100%" }} min={0} />
               </Form.Item>
             </Col>

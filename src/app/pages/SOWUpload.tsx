@@ -35,9 +35,9 @@ const { Title, Text } = Typography;
 const { Dragger } = Upload;
 
 function formatCurrency(val: number) {
-  if (val >= 1000000) return `₹${(val / 1000000).toFixed(2)}M`;
-  if (val >= 1000) return `₹${(val / 1000).toFixed(0)}K`;
-  return `₹${val}`;
+  if (val >= 1000000) return `$${(val / 1000000).toFixed(2)}M`;
+  if (val >= 1000) return `$${(val / 1000).toFixed(0)}K`;
+  return `$${val}`;
 }
 
 interface SOWWithProject extends SOW {
@@ -226,7 +226,7 @@ export function SOWUpload() {
             </Col>
             <Col span={24}>
               <Form.Item
-                label="Contract Value (₹)"
+                label="Contract Value ($)"
                 name="contractValue"
                 rules={[{ required: true, message: "Contract value is required" }]}
               >
